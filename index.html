@@ -1,0 +1,1301 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>BharatWire: India&#39;s Strategic Narrative Engine | Funding Pitch</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        .font-display { font-family: 'Playfair Display', serif; }
+        .font-body { font-family: 'Inter', sans-serif; }
+        .text-gradient { background: linear-gradient(135deg, #1e3a8a, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .bg-gradient { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); }
+        .bg-saffron { background: linear-gradient(135deg, #ff8c00 0%, #ffaa33 100%); }
+        .hover-lift { transition: transform 0.3s ease; }
+        .hover-lift:hover { transform: translateY(-4px); }
+        .toc-fixed { position: fixed; left: 0; top: 0; bottom: 0; width: 280px; background: #f8fafc; border-right: 1px solid #e2e8f0; z-index: 40; overflow-y: auto; transform: translateX(-100%); transition: transform 0.3s ease; }
+        .toc-fixed.open { transform: translateX(0); }
+        .main-content { margin-left: 0; transition: margin-left 0.3s ease; }
+        .main-content.shifted { margin-left: 280px; }
+        .toc-link { transition: all 0.2s ease; }
+        .toc-link:hover { background: #e2e8f0; padding-left: 1.5rem; }
+        .section-divider { background: linear-gradient(90deg, #ff8c00, #3b82f6); height: 4px; border-radius: 2px; margin: 3rem 0; }
+        .hero-overlay { background: rgba(30, 58, 138, 0.85); }
+        .citation { color: #3b82f6; text-decoration: none; font-weight: 500; }
+        .citation:hover { text-decoration: underline; }
+        .bento-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .bento-item { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        
+        /* Mermaid diagram styling */
+        .mermaid-container {
+            display: flex;
+            justify-content: center;
+            min-height: 300px;
+            max-height: 800px;
+            background: #ffffff;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mermaid-container .mermaid {
+            width: 100%;
+            max-width: 100%;
+            height: 100%;
+            cursor: grab;
+            transition: transform 0.3s ease;
+            transform-origin: center center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            touch-action: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .mermaid-container .mermaid svg {
+            max-width: 100%;
+            height: 100%;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .mermaid-container .mermaid:active {
+            cursor: grabbing;
+        }
+
+        .mermaid-container.zoomed .mermaid {
+            height: 100%;
+            width: 100%;
+            cursor: grab;
+        }
+
+        .mermaid-controls {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .mermaid-control-btn {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #374151;
+            font-size: 14px;
+            min-width: 36px;
+            height: 36px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mermaid-control-btn:hover {
+            background: #f8fafc;
+            border-color: #3b82f6;
+            color: #3b82f6;
+            transform: translateY(-1px);
+        }
+
+        .mermaid-control-btn:active {
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 768px) {
+            .bento-grid { grid-template-columns: 1fr; }
+            .mermaid-control-btn:not(.reset-zoom) {
+                display: none;
+            }
+            .mermaid-controls {
+                top: auto;
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .toc-fixed { display: block; }
+            .main-content.shifted { margin-left: 0; }
+        }
+    </style>
+  <base target="_blank">
+</head>
+
+  <body class="font-body bg-gray-50">
+    <!-- Mobile TOC Toggle -->
+    <button id="toc-toggle" class="fixed top-4 left-4 z-50 bg-blue-600 text-white p-3 rounded-full shadow-lg lg:hidden">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Fixed Table of Contents -->
+    <div id="toc" class="toc-fixed lg:transform-none lg:translate-x-0">
+      <div class="p-6">
+        <h3 class="font-display text-lg font-bold text-gray-800 mb-4">Table of Contents</h3>
+        <nav>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="#hero" class="toc-link block py-2 px-3 text-gray-600 rounded hover:text-blue-600">Executive Summary</a>
+            </li>
+            <li>
+              <a href="#opening" class="toc-link block py-2 px-3 text-gray-600 rounded hover:text-blue-600">1. The Opening: National Imperative</a>
+            </li>
+            <li>
+              <a href="#problem" class="toc-link block py-2 px-3 text-gray-600 rounded hover:text-blue-600">2. The Problem: Fragmented Ecosystem</a>
+            </li>
+            <li>
+              <a href="#solution" class="toc-link block py-2 px-3 text-gray-600 rounded hover:text-blue-600">3. The Solution: Three-Wing Model</a>
+            </li>
+            <li>
+              <a href="#market" class="toc-link block py-2 px-3 text-gray-600 rounded hover:text-blue-600">4. Market Opportunity</a>
+            </li>
+            <li>
+              <a href="#model" class="toc-link block py-2 px-3 text-gray-600 rounded hover:text-blue-600">5. Business Model</a>
+            </li>
+            <li>
+              <a href="#team" class="toc-link block py-2 px-3 text-gray-600 rounded hover:text-blue-600">6. Team &amp; Execution</a>
+            </li>
+            <li>
+              <a href="#ask" class="toc-link block py-2 px-3 text-gray-600 rounded hover:text-blue-600">7. The Ask: Funding</a>
+            </li>
+            <li>
+              <a href="#vision" class="toc-link block py-2 px-3 text-gray-600 rounded hover:text-blue-600">8. The Vision: India&#39;s Future</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" class="main-content lg:ml-[280px]">
+      <!-- Hero Section -->
+      <section id="hero" class="relative min-h-screen bg-gradient text-white pt-16 lg:pt-0">
+        <div class="hero-overlay absolute inset-0"></div>
+        <div class="relative z-10 container mx-auto px-6 py-16">
+          <div class="bento-grid max-w-6xl mx-auto">
+            <!-- Main Title -->
+            <div class="bento-item bg-white/10 backdrop-blur-sm border border-white/20">
+              <h1 class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                <span class="italic">BharatWire:</span>
+                <br/>
+                India&#39;s Strategic
+                <br/>
+                <span class="text-yellow-300">Narrative Engine</span>
+              </h1>
+              <p class="text-base sm:text-lg md:text-xl lg:text-2xl mb-8 text-gray-200">
+                A funding pitch for India&#39;s most authoritative, strategic, and tech-driven platform for political strategy and policy advisory.
+              </p>
+              <div class="flex flex-col sm:flex-row gap-4">
+                <button class="bg-yellow-500 text-blue-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition-colors">
+                  View Pitch Deck
+                </button>
+                <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-900 transition-colors">
+                  Schedule Meeting
+                </button>
+              </div>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="bento-item bg-white text-gray-800">
+              <h3 class="font-display text-xl sm:text-2xl font-bold mb-6">The Opportunity</h3>
+              <div class="space-y-4">
+                <div class="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                  <span class="font-semibold">Market Size</span>
+                  <span class="text-lg sm:text-xl font-bold text-blue-600">$24B by 2031</span>
+                </div>
+                <div class="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                  <span class="font-semibold">CAGR</span>
+                  <span class="text-lg sm:text-xl font-bold text-orange-600">11%</span>
+                </div>
+                <div class="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                  <span class="font-semibold">Target Raise</span>
+                  <span class="text-lg sm:text-xl font-bold text-green-600">₹5 Crore</span>
+                </div>
+                <div class="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                  <span class="font-semibold">Equity Offered</span>
+                  <span class="text-lg sm:text-xl font-bold text-purple-600">5%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Element -->
+          <div class="mt-12 text-center">
+            <img src="https://kimi-web-img.moonshot.cn/img/www.mapsofindia.com/f7816e36de8ca5cf0d8711fd8a4c13e6382b5788.jpg" alt="Abstract representation of interconnected political networks with Indian flag colors" class="mx-auto rounded-lg shadow-2xl max-w-4xl w-full" size="medium" aspect="wide" color="orange" query="abstract interconnected political networks India flag colors" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Section 1: The Opening -->
+      <section id="opening" class="py-16 bg-white">
+        <div class="container mx-auto px-6 max-w-4xl">
+          <h2 class="font-display text-4xl font-bold mb-8 text-gradient">1. The Opening: A National Imperative</h2>
+
+          <div class="prose prose-lg max-w-none">
+            <h3 class="font-display text-2xl font-bold mb-4">The Strategic Gap: India&#39;s Narrative Challenge</h3>
+            <p class="text-gray-700 leading-relaxed mb-6">
+              In the contemporary global landscape, the efficacy of a nation&#39;s actions is no longer judged solely by tangible outcomes on the battlefield or in diplomatic chambers. Increasingly, it is assessed by the ability to control, construct, and disseminate compelling narratives that shape both domestic and international perceptions <a href="https://orcasia.org/article/1209/indias-narrative-strategy-after-pahalgam" class="citation" target="_blank">[135]</a>. For a rising power like India, this presents a critical strategic challenge.
+            </p>
+
+            <blockquote class="border-l-4 border-blue-600 pl-6 italic text-xl text-gray-600 my-8 bg-blue-50 p-6 rounded-r-lg">
+              &#34;India can win battles but still lose the overarching story that follows.&#34;
+            </blockquote>
+
+            <p class="text-gray-700 leading-relaxed mb-6">
+              While the nation has demonstrated remarkable maturity, precision, and resolve in its operational and military responses, it has often struggled to maintain the same level of composure and coherence in the information space <a href="https://www.newindianexpress.com/opinions/2025/May/26/when-narrative-warfare-needs-its-own-force" class="citation" target="_blank">[132]</a>. This gap between action and narrative represents a significant vulnerability.
+            </p>
+
+            <div class="bg-gray-100 p-6 rounded-lg my-8">
+              <h4 class="font-display text-xl font-bold mb-4 text-blue-800">The Battlefield vs. The Narrative</h4>
+              <p class="text-gray-700 mb-4">
+                A recent example was observed during <strong>Operation Sindoor</strong>, a well-executed military response to a horrific terror attack. While the strikes demonstrated tactical brilliance, a critical vulnerability was exposed: <em>India controlled the battlefield but did not fully control the narrative as it emerged</em>
+                <a href="https://www.newindianexpress.com/opinions/2025/May/26/when-narrative-warfare-needs-its-own-force" class="citation" target="_blank">[132]</a>.
+              </p>
+            </div>
+
+            <h3 class="font-display text-2xl font-bold mb-4">The Need for Institutionalized Strategic Storytelling</h3>
+            <p class="text-gray-700 leading-relaxed mb-6">
+              The recurring gap between India&#39;s operational successes and narrative challenges points to a systemic issue: the absence of a dedicated, institutionalized framework for strategic storytelling. The current approach is often reactive and episodic, characterized by ad-hoc communication efforts launched in response to crises <a href="https://www.newindianexpress.com/opinions/2025/May/26/when-narrative-warfare-needs-its-own-force" class="citation" target="_blank">[132]</a>.
+            </p>
+
+            <div class="bg-gradient text-white p-8 rounded-lg my-8">
+              <h4 class="font-bold text-lg mb-4">Building a Truth-Delivery Architecture</h4>
+              <p class="mb-4">
+                This is not about creating a propaganda machine but rather a <strong>truth-delivery architecture capable of shaping narratives, countering disinformation, and building sustained influence over time</strong>
+                <a href="https://www.newindianexpress.com/opinions/2025/May/26/when-narrative-warfare-needs-its-own-force" class="text-yellow-300" target="_blank">[132]</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Section 2: The Problem -->
+      <section id="problem" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6 max-w-4xl">
+          <h2 class="font-display text-4xl font-bold mb-8 text-gradient">2. The Problem: A Fragmented Ecosystem</h2>
+
+          <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+              <i class="fas fa-puzzle-piece text-3xl text-blue-600 mb-4"></i>
+              <h3 class="font-display text-xl font-bold mb-4">Political Strategy Lacks Depth</h3>
+              <p class="text-gray-700">
+                Political parties develop campaign strategies in isolation, driven by short-term electoral gains rather than deep, research-based understanding of policy impacts.
+              </p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+              <i class="fas fa-university text-3xl text-orange-600 mb-4"></i>
+              <h3 class="font-display text-xl font-bold mb-4">Policy Research is Disconnected</h3>
+              <p class="text-gray-700">
+                Think tanks produce high-quality analysis that is inaccessible, overly theoretical, or disconnected from practical realities of political implementation.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white p-8 rounded-lg shadow-lg mb-8">
+            <h3 class="font-display text-2xl font-bold mb-6">The Three-Silo Problem</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="text-center">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-vote-yea text-2xl text-blue-600"></i>
+                </div>
+                <h4 class="font-bold mb-2">Political Consulting</h4>
+                <p class="text-sm text-gray-600">Focus on electioneering over governance</p>
+              </div>
+              <div class="text-center">
+                <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-book text-2xl text-orange-600"></i>
+                </div>
+                <h4 class="font-bold mb-2">Think Tanks</h4>
+                <p class="text-sm text-gray-600">Academic research disconnected from politics</p>
+              </div>
+              <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-newspaper text-2xl text-green-600"></i>
+                </div>
+                <h4 class="font-bold mb-2">Media</h4>
+                <p class="text-sm text-gray-600">Reactive narratives lacking depth</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="prose prose-lg max-w-none">
+            <h3 class="font-display text-2xl font-bold mb-4">Media Narratives Often Uninformed</h3>
+            <p class="text-gray-700 leading-relaxed mb-6">
+              The media landscape, in its quest for sensationalism and breaking news, often fails to provide the context and depth needed for nuanced public discourse. Media narratives are frequently reactive, focusing on political drama and conflict rather than substantive policy issues <a href="https://www.icpsnet.org/comment/telling-india-story-050625" class="citation" target="_blank">[118]</a>.
+            </p>
+
+            <blockquote class="border-l-4 border-orange-600 pl-6 italic text-xl text-gray-600 my-8 bg-orange-50 p-6 rounded-r-lg">
+              &#34;International media outlets have been known to downplay terror attacks in India by using sanitized terminology, subtly shifting focus from terrorism to broader geopolitical debates.&#34;
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Section 3: The Solution -->
+      <section id="solution" class="py-16 bg-white">
+        <div class="container mx-auto px-6 max-w-6xl">
+          <h2 class="font-display text-4xl font-bold mb-8 text-gradient">3. The Solution: BharatWire&#39;s Integrated Three-Wing Model</h2>
+
+          <!-- Mermaid Diagram -->
+          <div class="bg-gray-100 p-8 rounded-lg mb-12">
+            <h3 class="font-display text-2xl font-bold mb-6 text-center">BharatWire&#39;s Integrated Ecosystem</h3>
+            <div class="mermaid-container">
+              <div class="mermaid-controls">
+                <button class="mermaid-control-btn zoom-in" title="放大">
+                  <i class="fas fa-search-plus"></i>
+                </button>
+                <button class="mermaid-control-btn zoom-out" title="缩小">
+                  <i class="fas fa-search-minus"></i>
+                </button>
+                <button class="mermaid-control-btn reset-zoom" title="重置">
+                  <i class="fas fa-expand-arrows-alt"></i>
+                </button>
+                <button class="mermaid-control-btn fullscreen" title="全屏查看">
+                  <i class="fas fa-expand"></i>
+                </button>
+              </div>
+              <div class="mermaid" id="mermaid-diagram">
+                graph TB
+                A[&#34;Political Advisory&#34;] --&gt; B[&#34;Think Tank / Research&#34;]
+                B --&gt; C[&#34;Media Platform&#34;]
+                C --&gt; A
+                A --&gt; D[&#34;Election Strategy&#34;]
+                A --&gt; E[&#34;Policy Consulting&#34;]
+                A --&gt; F[&#34;Crisis Management&#34;]
+                B --&gt; G[&#34;Data Analytics&#34;]
+                B --&gt; H[&#34;Geopolitical Analysis&#34;]
+                B --&gt; I[&#34;Scenario Simulations&#34;]
+                C --&gt; J[&#34;News Portal&#34;]
+                C --&gt; K[&#34;Digital Content&#34;]
+                C --&gt; L[&#34;Webinars &amp; Events&#34;]
+              </div>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-8 mb-12">
+            <!-- Wing 1: Political Advisory -->
+            <div class="bg-gradient text-white p-8 rounded-lg hover-lift">
+              <i class="fas fa-chess-king text-4xl mb-4"></i>
+              <h3 class="font-display text-2xl font-bold mb-4">Wing 1: Political Advisory</h3>
+              <ul class="space-y-2 text-sm">
+                <li><i class="fas fa-check mr-2"></i>Election Strategy &amp; Voter Analysis</li>
+                <li><i class="fas fa-check mr-2"></i>Policy Consulting &amp; Governance</li>
+                <li><i class="fas fa-check mr-2"></i>Crisis &amp; Reputation Management</li>
+                <li><i class="fas fa-check mr-2"></i>Workshops &amp; Capacity Building</li>
+              </ul>
+            </div>
+
+            <!-- Wing 2: Think Tank -->
+            <div class="bg-saffron text-white p-8 rounded-lg hover-lift">
+              <i class="fas fa-brain text-4xl mb-4"></i>
+              <h3 class="font-display text-2xl font-bold mb-4">Wing 2: Think Tank</h3>
+              <ul class="space-y-2 text-sm">
+                <li><i class="fas fa-check mr-2"></i>Data-Driven Policy Reports</li>
+                <li><i class="fas fa-check mr-2"></i>Geopolitical Analysis</li>
+                <li><i class="fas fa-check mr-2"></i>Scenario Simulations</li>
+                <li><i class="fas fa-check mr-2"></i>Expert Panels &amp; Roundtables</li>
+              </ul>
+            </div>
+
+            <!-- Wing 3: Media Platform -->
+            <div class="bg-green-600 text-white p-8 rounded-lg hover-lift">
+              <i class="fas fa-broadcast-tower text-4xl mb-4"></i>
+              <h3 class="font-display text-2xl font-bold mb-4">Wing 3: Media Platform</h3>
+              <ul class="space-y-2 text-sm">
+                <li><i class="fas fa-check mr-2"></i>Credible, India-First News</li>
+                <li><i class="fas fa-check mr-2"></i>Interactive Dashboards &amp; Infographics</li>
+                <li><i class="fas fa-check mr-2"></i>Digital Content &amp; Videos</li>
+                <li><i class="fas fa-check mr-2"></i>Webinars &amp; Global Outreach</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-gray-100 p-8 rounded-lg mb-8">
+            <h3 class="font-display text-2xl font-bold mb-6">The Power of Integration</h3>
+            <p class="text-gray-700 leading-relaxed mb-6">
+              The true power of the BharatWire platform lies in the integration of its three wings, creating a symbiotic ecosystem that is far more powerful than the sum of its parts. This integration creates a virtuous cycle of intelligence, analysis, and influence:
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="bg-white p-6 rounded-lg">
+                <h4 class="font-bold text-lg mb-3 text-blue-600">Research → Strategy → Media</h4>
+                <p class="text-sm text-gray-700">Deep research informs political strategy, which guides media content creation</p>
+              </div>
+              <div class="bg-white p-6 rounded-lg">
+                <h4 class="font-bold text-lg mb-3 text-orange-600">Media → Research → Strategy</h4>
+                <p class="text-sm text-gray-700">Media feedback refines research focus and strategic approach</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Section 4: Market Opportunity -->
+      <section id="market" class="py-16 bg-gray-900 text-white">
+        <div class="container mx-auto px-6 max-w-6xl">
+          <h2 class="font-display text-4xl font-bold mb-8">4. Market Opportunity and Competitive Landscape</h2>
+
+          <div class="bento-grid mb-12">
+            <div class="bg-white/10 backdrop-blur-sm border border-white/20 p-8 rounded-lg">
+              <h3 class="font-display text-2xl font-bold mb-6">Indian Consulting Market Growth</h3>
+              <div class="space-y-4">
+                <div class="flex justify-between items-center p-4 bg-white/10 rounded">
+                  <span>2024 Market Size</span>
+                  <span class="text-2xl font-bold text-yellow-300">$13B</span>
+                </div>
+                <div class="flex justify-between items-center p-4 bg-white/10 rounded">
+                  <span>2031 Projection</span>
+                  <span class="text-2xl font-bold text-green-300">$24B</span>
+                </div>
+                <div class="flex justify-between items-center p-4 bg-white/10 rounded">
+                  <span>CAGR</span>
+                  <span class="text-2xl font-bold text-blue-300">11%</span>
+                </div>
+              </div>
+              <p class="text-sm text-gray-300 mt-4">
+                Source: <a href="https://www.6wresearch.com/market-takeaways-view/consulting-market-size-in-india" class="citation text-blue-300" target="_blank">6Wresearch [87]</a>
+              </p>
+            </div>
+
+            <div class="bg-white text-gray-800 p-8 rounded-lg">
+              <h3 class="font-display text-2xl font-bold mb-6">Government Demand Drivers</h3>
+              <ul class="space-y-3">
+                <li class="flex items-start">
+                  <i class="fas fa-check-circle text-green-600 mr-3 mt-1"></i>
+                  <span><strong>Digital Governance:</strong> Aadhaar, digital health records</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check-circle text-green-600 mr-3 mt-1"></i>
+                  <span><strong>Policy Implementation:</strong> Evidence-based roadmaps</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check-circle text-green-600 mr-3 mt-1"></i>
+                  <span><strong>Infrastructure:</strong> Smart cities, highways</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check-circle text-green-600 mr-3 mt-1"></i>
+                  <span><strong>ESG Consulting:</strong> Sustainability reporting</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Competitive Analysis Table -->
+          <div class="bg-white text-gray-800 p-8 rounded-lg">
+            <h3 class="font-display text-2xl font-bold mb-6">Competitive Analysis</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="border-b-2 border-gray-200">
+                    <th class="text-left py-3 px-4 font-bold">Feature</th>
+                    <th class="text-center py-3 px-4 font-bold bg-blue-50">BharatWire</th>
+                    <th class="text-center py-3 px-4 font-bold">Leadtech</th>
+                    <th class="text-center py-3 px-4 font-bold">I-PAC</th>
+                    <th class="text-center py-3 px-4 font-bold">PoliticalEDGE</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                  <tr>
+                    <td class="py-3 px-4 font-semibold">Primary Focus</td>
+                    <td class="py-3 px-4 text-center bg-blue-50"><strong>Integrated Advisory, Research, Media</strong></td>
+                    <td class="py-3 px-4 text-center">Data-Driven Campaigns</td>
+                    <td class="py-3 px-4 text-center">Grassroots Mobilization</td>
+                    <td class="py-3 px-4 text-center">Integrated Campaigns</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-semibold">Think Tank / Research</td>
+                    <td class="py-3 px-4 text-center bg-blue-50"><strong class="text-green-600">Yes (In-house)</strong></td>
+                    <td class="py-3 px-4 text-center text-red-500">No</td>
+                    <td class="py-3 px-4 text-center text-red-500">No</td>
+                    <td class="py-3 px-4 text-center text-red-500">No</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-semibold">Media Platform</td>
+                    <td class="py-3 px-4 text-center bg-blue-50"><strong class="text-green-600">Yes (Dedicated)</strong></td>
+                    <td class="py-3 px-4 text-center text-red-500">No</td>
+                    <td class="py-3 px-4 text-center text-red-500">No</td>
+                    <td class="py-3 px-4 text-center text-red-500">No</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-semibold">End-to-End Solution</td>
+                    <td class="py-3 px-4 text-center bg-blue-50"><strong class="text-green-600">Yes (Campaign to Governance)</strong></td>
+                    <td class="py-3 px-4 text-center text-orange-500">Limited</td>
+                    <td class="py-3 px-4 text-center text-orange-500">Limited</td>
+                    <td class="py-3 px-4 text-center text-orange-500">Limited</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Section 5: Business Model -->
+      <section id="model" class="py-16 bg-white">
+        <div class="container mx-auto px-6 max-w-6xl">
+          <h2 class="font-display text-4xl font-bold mb-8 text-gradient">5. Business Model and Revenue Streams</h2>
+
+          <div class="grid lg:grid-cols-3 gap-8 mb-12">
+            <!-- Advisory Fees -->
+            <div class="bg-blue-50 p-6 rounded-lg">
+              <i class="fas fa-handshake text-3xl text-blue-600 mb-4"></i>
+              <h3 class="font-display text-xl font-bold mb-4">Advisory &amp; Consulting Fees</h3>
+              <ul class="space-y-2 text-sm text-gray-700">
+                <li>• Retainer-based contracts with political parties</li>
+                <li>• Project fees for government agencies</li>
+                <li>• Crisis management retainers</li>
+                <li>• Governance optimization projects</li>
+              </ul>
+              <div class="mt-4 pt-4 border-t border-blue-200">
+                <span class="text-2xl font-bold text-blue-600">Primary Revenue</span>
+              </div>
+            </div>
+
+            <!-- Research Subscriptions -->
+            <div class="bg-orange-50 p-6 rounded-lg">
+              <i class="fas fa-chart-line text-3xl text-orange-600 mb-4"></i>
+              <h3 class="font-display text-xl font-bold mb-4">Research Subscriptions</h3>
+              <ul class="space-y-2 text-sm text-gray-700">
+                <li>• Premium policy reports &amp; white papers</li>
+                <li>• Data dashboard subscriptions</li>
+                <li>• Scenario simulation access</li>
+                <li>• Public sentiment analytics</li>
+              </ul>
+              <div class="mt-4 pt-4 border-t border-orange-200">
+                <span class="text-2xl font-bold text-orange-600">Recurring Revenue</span>
+              </div>
+            </div>
+
+            <!-- Media Monetization -->
+            <div class="bg-green-50 p-6 rounded-lg">
+              <i class="fas fa-broadcast-tower text-3xl text-green-600 mb-4"></i>
+              <h3 class="font-display text-xl font-bold mb-4">Media &amp; Content</h3>
+              <ul class="space-y-2 text-sm text-gray-700">
+                <li>• Corporate sponsorships &amp; partnerships</li>
+                <li>• Premium content subscriptions</li>
+                <li>• Events &amp; webinar tickets</li>
+                <li>• Branded content opportunities</li>
+              </ul>
+              <div class="mt-4 pt-4 border-t border-green-200">
+                <span class="text-2xl font-bold text-green-600">Scalable Revenue</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-gray-100 p-8 rounded-lg">
+            <h3 class="font-display text-2xl font-bold mb-6">Revenue Model Advantages</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h4 class="font-bold text-lg mb-3 text-blue-600">Diversified Income Streams</h4>
+                <p class="text-gray-700 mb-4">
+                  Multiple revenue sources reduce dependency on any single client segment and provide stability through political cycles.
+                </p>
+
+                <h4 class="font-bold text-lg mb-3 text-orange-600">High-Value Advisory Services</h4>
+                <p class="text-gray-700">
+                  Premium consulting fees from political parties and government agencies provide strong revenue foundation.
+                </p>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg mb-3 text-green-600">Scalable Media Platform</h4>
+                <p class="text-gray-700 mb-4">
+                  Digital content and subscriptions offer high-margin, scalable revenue with global reach potential.
+                </p>
+
+                <h4 class="font-bold text-lg mb-3 text-purple-600">Recurring Subscriptions</h4>
+                <p class="text-gray-700">
+                  Research subscriptions and data access provide predictable, recurring revenue streams.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Section 6: Team &amp; Execution -->
+      <section id="team" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6 max-w-6xl">
+          <h2 class="font-display text-4xl font-bold mb-8 text-gradient">6. The Team and Execution Strategy</h2>
+
+          <div class="bg-white p-8 rounded-lg shadow-lg mb-12">
+            <h3 class="font-display text-2xl font-bold mb-6">Founder&#39;s Vision</h3>
+            <p class="text-gray-700 leading-relaxed mb-6">
+              The vision for BharatWire is driven by a deep understanding of the strategic challenges and opportunities facing India in the 21st century. The founder brings a unique blend of experience and expertise in the fields of policy, politics, and media, with a commitment to building a platform that is both credible and impactful.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="bg-blue-50 p-6 rounded-lg">
+                <i class="fas fa-user-tie text-2xl text-blue-600 mb-3"></i>
+                <h4 class="font-bold text-lg mb-2">Policy &amp; Political Expertise</h4>
+                <p class="text-gray-700 text-sm">
+                  Deep understanding of Indian political system, policy-making processes, and strategic challenges facing the nation.
+                </p>
+              </div>
+              <div class="bg-orange-50 p-6 rounded-lg">
+                <i class="fas fa-shield-alt text-2xl text-orange-600 mb-3"></i>
+                <h4 class="font-bold text-lg mb-2">Commitment to Credibility</h4>
+                <p class="text-gray-700 text-sm">
+                  Building a non-partisan, authoritative platform that earns trust through integrity and professional excellence.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-8 rounded-lg shadow-lg mb-12">
+            <h3 class="font-display text-2xl font-bold mb-6">Core Team Structure</h3>
+            <div class="grid lg:grid-cols-3 gap-6">
+              <div class="text-center p-6 bg-blue-50 rounded-lg">
+                <i class="fas fa-brain text-3xl text-blue-600 mb-4"></i>
+                <h4 class="font-bold text-lg mb-3">Policy &amp; Research Team</h4>
+                <ul class="text-sm text-gray-700 space-y-1">
+                  <li>Seasoned policy analysts</li>
+                  <li>Geopolitical experts</li>
+                  <li>Data scientists</li>
+                  <li>Academic researchers</li>
+                </ul>
+              </div>
+              <div class="text-center p-6 bg-orange-50 rounded-lg">
+                <i class="fas fa-chess text-3xl text-orange-600 mb-4"></i>
+                <h4 class="font-bold text-lg mb-3">Political Advisory Team</h4>
+                <ul class="text-sm text-gray-700 space-y-1">
+                  <li>Political strategists</li>
+                  <li>Campaign managers</li>
+                  <li>Data analysts</li>
+                  <li>Crisis communicators</li>
+                </ul>
+              </div>
+              <div class="text-center p-6 bg-green-50 rounded-lg">
+                <i class="fas fa-microphone text-3xl text-green-600 mb-4"></i>
+                <h4 class="font-bold text-lg mb-3">Media &amp; Content Team</h4>
+                <ul class="text-sm text-gray-700 space-y-1">
+                  <li>Experienced journalists</li>
+                  <li>Digital content creators</li>
+                  <li>Video producers</li>
+                  <li>Social media experts</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-8 rounded-lg shadow-lg">
+            <h3 class="font-display text-2xl font-bold mb-6">Three-Phase Execution Roadmap</h3>
+
+            <div class="space-y-8">
+              <!-- Phase 1 -->
+              <div class="flex items-start">
+                <div class="flex-shrink-0 w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mr-6">1</div>
+                <div class="flex-1">
+                  <h4 class="font-bold text-xl mb-2 text-blue-600">Phase 1: Team Building &amp; Platform Development</h4>
+                  <p class="text-gray-700 mb-4">Build the core team and develop the technology platform.</p>
+                  <div class="grid md:grid-cols-2 gap-4 text-sm">
+                    <div class="bg-blue-50 p-4 rounded">
+                      <strong>Timeline:</strong> Months 1-6
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded">
+                      <strong>Key Milestones:</strong>
+                      <ul class="mt-2 space-y-1">
+                        <li>• Hire key experts</li>
+                        <li>• Build data analytics infrastructure</li>
+                        <li>• Develop media platform prototype</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Phase 2 -->
+              <div class="flex items-start">
+                <div class="flex-shrink-0 w-12 h-12 bg-orange-600 text-white rounded-full flex items-center justify-center font-bold mr-6">2</div>
+                <div class="flex-1">
+                  <h4 class="font-bold text-xl mb-2 text-orange-600">Phase 2: Pilot Projects &amp; Media Launch</h4>
+                  <p class="text-gray-700 mb-4">Launch pilot advisory projects and media portal.</p>
+                  <div class="grid md:grid-cols-2 gap-4 text-sm">
+                    <div class="bg-orange-50 p-4 rounded">
+                      <strong>Timeline:</strong> Months 7-12
+                    </div>
+                    <div class="bg-orange-50 p-4 rounded">
+                      <strong>Key Milestones:</strong>
+                      <ul class="mt-2 space-y-1">
+                        <li>• Run pilot advisory projects</li>
+                        <li>• Launch media portal</li>
+                        <li>• Establish initial client base</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Phase 3 -->
+              <div class="flex items-start">
+                <div class="flex-shrink-0 w-12 h-12 bg-green-600 text-white rounded-full flex items-center justify-center font-bold mr-6">3</div>
+                <div class="flex-1">
+                  <h4 class="font-bold text-xl mb-2 text-green-600">Phase 3: Scaling &amp; Expansion</h4>
+                  <p class="text-gray-700 mb-4">Scale operations and expand reach.</p>
+                  <div class="grid md:grid-cols-2 gap-4 text-sm">
+                    <div class="bg-green-50 p-4 rounded">
+                      <strong>Timeline:</strong> Year 2+
+                    </div>
+                    <div class="bg-green-50 p-4 rounded">
+                      <strong>Key Milestones:</strong>
+                      <ul class="mt-2 space-y-1">
+                        <li>• Expand service offerings</li>
+                        <li>• Build strategic partnerships</li>
+                        <li>• Explore international opportunities</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Section 7: The Ask -->
+      <section id="ask" class="py-16 bg-white">
+        <div class="container mx-auto px-6 max-w-4xl">
+          <h2 class="font-display text-4xl font-bold mb-8 text-gradient">7. The Ask: Funding and Use of Funds</h2>
+
+          <div class="bg-gradient text-white p-8 rounded-lg mb-8 text-center">
+            <h3 class="font-display text-3xl font-bold mb-4">Funding Request</h3>
+            <div class="grid md:grid-cols-3 gap-6 mt-8">
+              <div>
+                <div class="text-5xl font-bold text-yellow-300 mb-2">₹5 Crore</div>
+                <div class="text-lg">Investment Request</div>
+              </div>
+              <div>
+                <div class="text-5xl font-bold text-green-300 mb-2">5%</div>
+                <div class="text-lg">Equity Offered</div>
+              </div>
+              <div>
+                <div class="text-5xl font-bold text-blue-300 mb-2">₹100 Cr</div>
+                <div class="text-lg">Post-money Valuation</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-gray-100 p-8 rounded-lg">
+            <h3 class="font-display text-2xl font-bold mb-6">Use of Funds</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="border-b-2 border-gray-300">
+                    <th class="text-left py-3 px-4 font-bold">Category</th>
+                    <th class="text-center py-3 px-4 font-bold">Allocation</th>
+                    <th class="text-center py-3 px-4 font-bold">Amount (₹ Cr)</th>
+                    <th class="text-left py-3 px-4 font-bold">Purpose</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                  <tr class="bg-blue-50">
+                    <td class="py-3 px-4 font-semibold">Team Building</td>
+                    <td class="py-3 px-4 text-center font-bold text-blue-600">40%</td>
+                    <td class="py-3 px-4 text-center font-bold">2.0</td>
+                    <td class="py-3 px-4">Hiring key experts in policy, data science, and media</td>
+                  </tr>
+                  <tr class="bg-orange-50">
+                    <td class="py-3 px-4 font-semibold">Platform Development</td>
+                    <td class="py-3 px-4 text-center font-bold text-orange-600">30%</td>
+                    <td class="py-3 px-4 text-center font-bold">1.5</td>
+                    <td class="py-3 px-4">Developing technology platform for data analytics and media</td>
+                  </tr>
+                  <tr class="bg-green-50">
+                    <td class="py-3 px-4 font-semibold">Pilot Projects &amp; Launch</td>
+                    <td class="py-3 px-4 text-center font-bold text-green-600">20%</td>
+                    <td class="py-3 px-4 text-center font-bold">1.0</td>
+                    <td class="py-3 px-4">Running pilot advisory projects and launching media portal</td>
+                  </tr>
+                  <tr class="bg-purple-50">
+                    <td class="py-3 px-4 font-semibold">Operations &amp; Marketing</td>
+                    <td class="py-3 px-4 text-center font-bold text-purple-600">10%</td>
+                    <td class="py-3 px-4 text-center font-bold">0.5</td>
+                    <td class="py-3 px-4">Covering operational expenses and initial marketing efforts</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="mt-8 grid md:grid-cols-2 gap-6">
+            <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg">
+              <h4 class="font-bold text-lg mb-2 text-red-700">Investment Highlights</h4>
+              <ul class="text-sm text-gray-700 space-y-1">
+                <li>• Unique three-wing integrated model</li>
+                <li>• Addressing critical national narrative gap</li>
+                <li>• Strong market growth potential ($24B by 2031)</li>
+                <li>• Experienced team with proven track record</li>
+              </ul>
+            </div>
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg">
+              <h4 class="font-bold text-lg mb-2 text-blue-700">Expected Outcomes</h4>
+              <ul class="text-sm text-gray-700 space-y-1">
+                <li>• Launch integrated platform within 12 months</li>
+                <li>• Secure initial client contracts in Year 1</li>
+                <li>• Achieve operational breakeven by Year 2</li>
+                <li>• Establish market leadership in strategic advisory</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Section 8: The Vision -->
+      <section id="vision" class="py-16 bg-gray-900 text-white">
+        <div class="container mx-auto px-6 max-w-6xl">
+          <h2 class="font-display text-4xl font-bold mb-8">8. The Vision: Shaping India&#39;s Future</h2>
+
+          <div class="text-center mb-12">
+            <img src="https://kimi-web-img.moonshot.cn/img/etimg.etb2bimg.com/065894006b836745b51ceec9362fdf55cf2b6d01.jpg" alt="Abstract representation of India&#39;s future vision with digital technology and national flag colors" class="mx-auto rounded-lg shadow-2xl max-w-4xl w-full mb-8" size="large" aspect="wide" color="orange" style="photo" query="India future vision technology flag" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-8 mb-12">
+            <div class="bg-white/10 backdrop-blur-sm border border-white/20 p-8 rounded-lg text-center">
+              <i class="fas fa-crown text-4xl text-yellow-300 mb-4"></i>
+              <h3 class="font-display text-2xl font-bold mb-4">Most Authoritative Platform</h3>
+              <p class="text-gray-300">
+                Become India&#39;s go-to source for political strategy and policy advisory, known for credibility, expertise, and commitment to national progress.
+              </p>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-sm border border-white/20 p-8 rounded-lg text-center">
+              <i class="fas fa-chart-bar text-4xl text-green-300 mb-4"></i>
+              <h3 class="font-display text-2xl font-bold mb-4">Data-Driven Governance</h3>
+              <p class="text-gray-300">
+                Help India&#39;s leaders make better decisions through evidence-based insights, moving beyond personality politics to strengthen democratic foundations.
+              </p>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-sm border border-white/20 p-8 rounded-lg text-center">
+              <i class="fas fa-globe text-4xl text-blue-300 mb-4"></i>
+              <h3 class="font-display text-2xl font-bold mb-4">Strategic Narrative</h3>
+              <p class="text-gray-300">
+                Project India&#39;s truth to the world - a confident, assertive narrative of vibrant democracy, growing economy, and rich cultural heritage.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-r from-blue-600 to-orange-600 p-8 rounded-lg text-center">
+            <h3 class="font-display text-3xl font-bold mb-4">Join Us in Shaping India&#39;s Future</h3>
+            <p class="text-xl mb-6">
+              BharatWire represents more than a business opportunity - it&#39;s a chance to build India&#39;s strategic narrative architecture and strengthen our democratic foundations.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+              <button class="bg-white text-blue-900 px-8 py-3 rounded-lg font-bold text-lg hover:bg-gray-100 transition-colors">
+                <i class="fas fa-calendar mr-2"></i>
+                Schedule Meeting
+              </button>
+              <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-bold text-lg hover:bg-white hover:text-blue-900 transition-colors">
+                <i class="fas fa-download mr-2"></i>
+                Download Deck
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+          <p class="text-gray-400">
+            BharatWire - India&#39;s Strategic Narrative Engine | Funding Pitch 2024
+          </p>
+          <div class="mt-4 space-x-4">
+            <a href="#" class="text-gray-400 hover:text-white">
+              <i class="fas fa-envelope"></i> Contact
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white">
+              <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white">
+              <i class="fas fa-globe"></i> Website
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+        // Initialize Mermaid
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#1e3a8a',
+                primaryTextColor: '#ffffff',
+                primaryBorderColor: '#ff8c00',
+                lineColor: '#3b82f6',
+                secondaryColor: '#ff8c00',
+                tertiaryColor: '#fbbf24',
+                background: '#ffffff',
+                mainBkg: '#1e3a8a',
+                secondBkg: '#ff8c00',
+                tertiaryBkg: '#fbbf24',
+                nodeBorder: '#ff8c00',
+                clusterBkg: '#f8fafc',
+                clusterBorder: '#3b82f6',
+                defaultLinkColor: '#3b82f6',
+                titleColor: '#1e3a8a',
+                edgeLabelBackground: '#ffffff',
+                nodeTextColor: '#ffffff',
+                // Ensure good contrast for different node types
+                cScale0: '#1e3a8a',
+                cScale1: '#ff8c00', 
+                cScale2: '#10b981',
+                cScale3: '#f59e0b',
+                cScale4: '#ef4444',
+                cScale5: '#8b5cf6',
+                // Text colors for different scales
+                cScaleLabel0: '#ffffff',
+                cScaleLabel1: '#ffffff',
+                cScaleLabel2: '#ffffff',
+                cScaleLabel3: '#ffffff',
+                cScaleLabel4: '#ffffff',
+                cScaleLabel5: '#ffffff'
+            },
+            flowchart: {
+                useMaxWidth: false,
+                htmlLabels: true,
+                curve: 'basis',
+                padding: 20
+            },
+            fontSize: 16,
+            fontFamily: 'Inter, sans-serif',
+            wrap: true,
+            securityLevel: 'loose'
+        });
+
+        // Initialize Mermaid Controls for zoom and pan
+        function initializeMermaidControls() {
+            const containers = document.querySelectorAll('.mermaid-container');
+
+            containers.forEach(container => {
+            const mermaidElement = container.querySelector('.mermaid');
+            let scale = 1;
+            let isDragging = false;
+            let startX, startY, translateX = 0, translateY = 0;
+
+            // 触摸相关状态
+            let isTouch = false;
+            let touchStartTime = 0;
+            let initialDistance = 0;
+            let initialScale = 1;
+            let isPinching = false;
+
+            // Zoom controls
+            const zoomInBtn = container.querySelector('.zoom-in');
+            const zoomOutBtn = container.querySelector('.zoom-out');
+            const resetBtn = container.querySelector('.reset-zoom');
+            const fullscreenBtn = container.querySelector('.fullscreen');
+
+            function updateTransform() {
+                mermaidElement.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+
+                if (scale > 1) {
+                container.classList.add('zoomed');
+                } else {
+                container.classList.remove('zoomed');
+                }
+
+                mermaidElement.style.cursor = isDragging ? 'grabbing' : 'grab';
+            }
+
+            if (zoomInBtn) {
+                zoomInBtn.addEventListener('click', () => {
+                scale = Math.min(scale * 1.25, 4);
+                updateTransform();
+                });
+            }
+
+            if (zoomOutBtn) {
+                zoomOutBtn.addEventListener('click', () => {
+                scale = Math.max(scale / 1.25, 0.3);
+                if (scale <= 1) {
+                    translateX = 0;
+                    translateY = 0;
+                }
+                updateTransform();
+                });
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                scale = 1;
+                translateX = 0;
+                translateY = 0;
+                updateTransform();
+                });
+            }
+
+            if (fullscreenBtn) {
+                fullscreenBtn.addEventListener('click', () => {
+                if (container.requestFullscreen) {
+                    container.requestFullscreen();
+                } else if (container.webkitRequestFullscreen) {
+                    container.webkitRequestFullscreen();
+                } else if (container.msRequestFullscreen) {
+                    container.msRequestFullscreen();
+                }
+                });
+            }
+
+            // Mouse Events
+            mermaidElement.addEventListener('mousedown', (e) => {
+                if (isTouch) return; // 如果是触摸设备，忽略鼠标事件
+
+                isDragging = true;
+                startX = e.clientX - translateX;
+                startY = e.clientY - translateY;
+                mermaidElement.style.cursor = 'grabbing';
+                updateTransform();
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging && !isTouch) {
+                translateX = e.clientX - startX;
+                translateY = e.clientY - startY;
+                updateTransform();
+                }
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (isDragging && !isTouch) {
+                isDragging = false;
+                mermaidElement.style.cursor = 'grab';
+                updateTransform();
+                }
+            });
+
+            document.addEventListener('mouseleave', () => {
+                if (isDragging && !isTouch) {
+                isDragging = false;
+                mermaidElement.style.cursor = 'grab';
+                updateTransform();
+                }
+            });
+
+            // 获取两点之间的距离
+            function getTouchDistance(touch1, touch2) {
+                return Math.hypot(
+                touch2.clientX - touch1.clientX,
+                touch2.clientY - touch1.clientY
+                );
+            }
+
+            // Touch Events - 触摸事件处理
+            mermaidElement.addEventListener('touchstart', (e) => {
+                isTouch = true;
+                touchStartTime = Date.now();
+
+                if (e.touches.length === 1) {
+                // 单指拖动
+                isPinching = false;
+                isDragging = true;
+
+                const touch = e.touches[0];
+                startX = touch.clientX - translateX;
+                startY = touch.clientY - translateY;
+
+                } else if (e.touches.length === 2) {
+                // 双指缩放
+                isPinching = true;
+                isDragging = false;
+
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                initialDistance = getTouchDistance(touch1, touch2);
+                initialScale = scale;
+                }
+
+                e.preventDefault();
+            }, { passive: false });
+
+            mermaidElement.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1 && isDragging && !isPinching) {
+                // 单指拖动
+                const touch = e.touches[0];
+                translateX = touch.clientX - startX;
+                translateY = touch.clientY - startY;
+                updateTransform();
+
+                } else if (e.touches.length === 2 && isPinching) {
+                // 双指缩放
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                const currentDistance = getTouchDistance(touch1, touch2);
+
+                if (initialDistance > 0) {
+                    const newScale = Math.min(Math.max(
+                    initialScale * (currentDistance / initialDistance),
+                    0.3
+                    ), 4);
+                    scale = newScale;
+                    updateTransform();
+                }
+                }
+
+                e.preventDefault();
+            }, { passive: false });
+
+            mermaidElement.addEventListener('touchend', (e) => {
+                // 重置状态
+                if (e.touches.length === 0) {
+                isDragging = false;
+                isPinching = false;
+                initialDistance = 0;
+
+                // 延迟重置isTouch，避免鼠标事件立即触发
+                setTimeout(() => {
+                    isTouch = false;
+                }, 100);
+                } else if (e.touches.length === 1 && isPinching) {
+                // 从双指变为单指，切换为拖动模式
+                isPinching = false;
+                isDragging = true;
+
+                const touch = e.touches[0];
+                startX = touch.clientX - translateX;
+                startY = touch.clientY - translateY;
+                }
+
+                updateTransform();
+            });
+
+            mermaidElement.addEventListener('touchcancel', (e) => {
+                isDragging = false;
+                isPinching = false;
+                initialDistance = 0;
+
+                setTimeout(() => {
+                isTouch = false;
+                }, 100);
+
+                updateTransform();
+            });
+
+            // Enhanced wheel zoom with better center point handling
+            container.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const rect = container.getBoundingClientRect();
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const delta = e.deltaY > 0 ? 0.9 : 1.1;
+                const newScale = Math.min(Math.max(scale * delta, 0.3), 4);
+
+                // Adjust translation to zoom towards center
+                if (newScale !== scale) {
+                const scaleDiff = newScale / scale;
+                translateX = translateX * scaleDiff;
+                translateY = translateY * scaleDiff;
+                scale = newScale;
+
+                if (scale <= 1) {
+                    translateX = 0;
+                    translateY = 0;
+                }
+
+                updateTransform();
+                }
+            });
+
+            // Initialize display
+            updateTransform();
+            });
+        }
+
+        // Initialize mermaid controls when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeMermaidControls();
+        });
+
+        // Smooth scrolling for TOC links
+        document.querySelectorAll('.toc-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Mobile TOC toggle
+        const tocToggle = document.getElementById('toc-toggle');
+        const toc = document.getElementById('toc');
+        const mainContent = document.getElementById('main-content');
+
+        tocToggle.addEventListener('click', function() {
+            toc.classList.toggle('open');
+            mainContent.classList.toggle('shifted');
+        });
+
+        // Close TOC when clicking outside on mobile
+        document.addEventListener('click', function(e) {
+            if (window.innerWidth <= 1024 && !toc.contains(e.target) && !tocToggle.contains(e.target)) {
+                toc.classList.remove('open');
+                mainContent.classList.remove('shifted');
+            }
+        });
+
+        // Highlight active section in TOC
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const tocLinks = document.querySelectorAll('.toc-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            tocLinks.forEach(link => {
+                link.classList.remove('bg-blue-100', 'text-blue-800');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('bg-blue-100', 'text-blue-800');
+                }
+            });
+        });
+    </script>
+  
+
+</body></html>
